@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e18">
+<title>LinkShield | Detect. Educate. Protect.</title>
+<style>
+:root {
+  --bg:#080e18;
+  --panel:#101b2b;
+  --panel2:#142238;
+  --green:#39f59b;
+  --blue:#35a8ff;
+  --text:#edf5ff;
+  --muted:#8da2bb;
+  --border:#263a51;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;line-height:1.6;
+}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 5%;border-bottom:1px solid var(--border);
+  background:#0b1422;position:sticky;top:0;z-index:5;
+}
+.logo{font-size:22px;font-weight:bold;color:var(--green)}
+.logo span{color:var(--blue)}
+.menu{display:flex;gap:18px;align-items:center}
+.menu a{color:var(--muted);text-decoration:none;font-size:14px}
+.menu a:hover{color:var(--green)}
+.container{max-width:1150px;margin:auto;padding:28px 5%}
+.hero{
+  padding:30px 25px;border:1px solid var(--border);
+  border-radius:18px;
+  background:linear-gradient(120deg,#10263a,#101a2a 65%,#10342b);
+}
+.tag{color:var(--green);font-size:12px;font-weight:bold;letter-spacing:2px}
+h1{font-size:clamp(29px,6vw,43px);line-height:1.2;margin:12px 0}
+h1 span{color:var(--green)}
+p{color:var(--muted)}
+.btn{
+  display:inline-block;padding:11px 17px;border:0;
+  border-radius:8px;background:var(--green);color:#06140e;
+  font-weight:bold;cursor:pointer;text-decoration:none;margin:5px 5px 5px 0;
+}
+.btn.blue{background:var(--blue);color:#061321}
+.btn.outline{background:transparent;border:1px solid var(--green);color:var(--green)}
+.section-title{margin:35px 0 15px;font-size:21px}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px
+}
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:13px;padding:18px;margin-bottom:14px;
+}
+.stat{font-size:27px;color:var(--green);font-weight:bold}
+.stat-label{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.card h3{margin:5px 0;color:var(--text)}
+.card p{font-size:14px}
+.icon{font-size:25px}
+input{
+  width:100%;padding:13px;border-radius:8px;
+  border:1px solid var(--border);background:#080e18;
+  color:white;margin:8px 0 12px;font-size:15px;
+}
+.result{
+  background:#07130f;border:1px solid #246849;
+  border-radius:8px;padding:13px;overflow-wrap:anywhere;
+  color:var(--green);margin-top:12px;
+}
+.lesson{
+  border-left:3px solid var(--green);padding:10px 15px;
+  background:var(--panel2);margin:12px 0;border-radius:5px;
+}
+footer{
+  border-top:1px solid var(--border);text-align:center;
+  padding:25px;color:var(--muted);font-size:13px;margin-top:30px;
+}
+.hidden{display:none}
+.small{font-size:12px;color:var(--muted)}
+button:focus,a:focus,input:focus{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:650px){
+  header{padding:14px 4%;align-items:flex-start;gap:10px}
+  .menu{gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  .menu a{font-size:12px}
+  .logo{font-size:18px}
+  .stats{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .container{padding:20px 4%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🛡️ Link<span>Shield</span></div>
+  <nav class="menu">
+    <a href="#dashboard">Home</a>
+    <a href="#learn">Learn</a>
+    <a href="#simulation">Simulation</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main class="container">
+
+<section class="hero" id="dashboard">
+  <div class="tag">CYBERSECURITY AWARENESS PLATFORM</div>
+  <h1>Detect. <span>Educate.</span><br>Protect.</h1>
+  <p>Learn how to recognize phishing attacks, understand online threats
+  and protect yourself in the digital world.</p>
+  <a class="btn" href="#learn">Start Learning →</a>
+  <a class="btn outline" href="#simulation">Explore Simulation</a>
+</section>
+
+<h2 class="section-title">Your Awareness Dashboard</h2>
+
+<section class="stats">
+  <div class="card">
+    <div class="stat" id="visits">0</div>
+    <div class="stat-label">Learning sessions on this device</div>
+  </div>
+  <div class="card">
+    <div class="stat" id="completed">0</div>
+    <div class="stat-label">Lessons completed on this device</div>
+  </div>
+  <div class="card">
+    <div class="stat">100%</div>
+    <div class="stat-label">Commitment to safe learning</div>
+  </div>
+</section>
+<p class="small">These are local demonstration statistics, not global visitor analytics.</p>
+
+<section id="learn">
+  <h2 class="section-title">🎓 Learn Cybersecurity</h2>
+  <div class="grid">
+    <article class="card">
+      <div class="icon">📧</div>
+      <h3>Understanding Phishing</h3>
+      <p>Discover how criminals use misleading messages to trick people.</p>
+      <button class="btn" onclick="showLesson('phishing')">Read Lesson</button>
+    </article>
+    <article class="card">
+      <div class="icon">🔗</div>
+      <h3>Suspicious Links</h3>
+      <p>Learn how to identify dangerous and misleading website addresses.</p>
+      <button class="btn" onclick="showLesson('links')">Read Lesson</button>
+    </article>
+    <article class="card">
+      <div class="icon">🔐</div>
+      <h3>Password Safety</h3>
+      <p>Understand strong passwords and why multi-factor authentication matters.</p>
+      <button class="btn" onclick="showLesson('passwords')">Read Lesson</button>
+    </article>
+    <article class="card">
+      <div class="icon">🚨</div>
+      <h3>Warning Signs</h3>
+      <p>Recognize urgency, suspicious attachments and unexpected requests.</p>
+      <button class="btn" onclick="showLesson('warnings')">Read Lesson</button>
+    </article>
+  </div>
+
+  <div class="card hidden" id="lessonBox">
+    <h3 id="lessonTitle">Lesson</h3>
+    <div id="lessonContent"></div>
+    <button class="btn" onclick="completeLesson()">Mark Lesson Complete</button>
+    <button class="btn outline" onclick="closeLesson()">Close</button>
+  </div>
+</section>
+
+<section id="simulation">
+  <h2 class="section-title">🧪 Safe Awareness Simulation</h2>
+  <div class="card">
+    <div class="tag">CONSENT-BASED TRAINING</div>
+    <h3>Create an Educational Link</h3>
+    <p>Create a link that takes participants to a phishing-awareness learning page.
+    Share it only with people who have agreed to participate.</p>
+
+    <label for="campaign">Campaign name</label>
+    <input id="campaign" type="text" maxlength="50"
+    placeholder="Example: Staff Awareness Training">
+
+    <button class="btn" onclick="generateLink()">Generate Learning Link</button>
+    <div id="linkResult" class="hidden">
+      <div class="result" id="generatedLink"></div>
+      <button class="btn blue" onclick="copyLink()">Copy Link</button>
+      <p class="small">This is an educational link, not a credential collection or tracking link.</p>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <h2 class="section-title">🔍 Phishing Awareness Challenge</h2>
+  <div class="card">
+    <h3>Can you identify the warning signs?</h3>
+    <p>Example message:</p>
+    <div class="lesson">
+      "URGENT! Your account will be closed today.
+      Click this unfamiliar link immediately to verify your details."
+    </div>
+    <p>What should you do?</p>
+    <button class="btn outline" onclick="answer(false)">Click the link immediately</button>
+    <button class="btn outline" onclick="answer(true)">Stop and verify through the official website</button>
+    <div id="answerResult"></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About LinkShield</h2>
+  <div class="card">
+    <h3>Our Mission 🛡️</h3>
+    <p>LinkShield is a cybersecurity awareness project dedicated to
+    helping people identify phishing attempts and make safer decisions online.</p>
+    <p>We believe that education is one of the strongest tools against
+    cybercrime.</p>
+    <p><strong style="color:var(--green)">Detect. Educate. Protect.</strong></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo">LinkShield</div>
+  <p>Cybersecurity Awareness & Education</p>
+  <p>Learn safely. Stay alert. Protect yourself.</p>
+  <p>© 2026 LinkShield. Educational project.</p>
+</footer>
+
+<script>
+const lessons = {
+  phishing: {
+    title:"Understanding Phishing",
+    text:"Phishing is a form of online fraud where criminals use fake messages, emails or websites to deceive people. Be cautious of unexpected messages asking you to reveal personal information. Always verify the sender independently."
+  },
+  links: {
+    title:"Identifying Suspicious Links",
+    text:"Check website addresses carefully. Watch for misspellings, unusual domains and unexpected redirects. Never trust a link just because it looks familiar. Visit official websites by typing their known address yourself."
+  },
+  passwords: {
+    title:"Password Safety",
+    text:"Use long, unique passwords for different accounts. A reputable password manager can help. Enable multi-factor authentication wherever possible. Never share your password with anyone."
+  },
+  warnings: {
+    title:"Common Phishing Warning Signs",
+    text:"Look out for unexpected attachments, urgent demands, spelling mistakes, unfamiliar senders and requests for confidential information. Verify suspicious requests through a trusted channel."
+  }
+};
+
+let currentLesson = "";
+
+function showLesson(name) {
+  const lesson = lessons[name];
+  currentLesson = name;
+  document.getElementById("lessonTitle").textContent = lesson.title;
+  document.getElementById("lessonContent").textContent = lesson.text;
+  document.getElementById("lessonBox").classList.remove("hidden");
+  document.getElementById("lessonBox").scrollIntoView({behavior:"smooth"});
+}
+
+function closeLesson() {
+  document.getElementById("lessonBox").classList.add("hidden");
+}
+
+function completeLesson() {
+  let done = JSON.parse(localStorage.getItem("linkshield_done") || "[]");
+  if (!done.includes(currentLesson)) {
+    done.push(currentLesson);
+    localStorage.setItem("linkshield_done", JSON.stringify(done));
+  }
+  updateStats();
+  alert("Lesson completed. Keep learning and stay safe!");
+}
+
+function updateStats() {
+  document.getElementById("visits").textContent =
+    localStorage.getItem("linkshield_visits") || "1";
+  const done = JSON.parse(localStorage.getItem("linkshield_done") || "[]");
+  document.getElementById("completed").textContent = done.length;
+}
+
+function generateLink() {
+  const name = document.getElementById("campaign").value.trim();
+  if (!name) {
+    alert("Please enter a campaign name.");
+    return;
+  }
+  const url = location.href.split("#")[0] + "#education";
+  document.getElementById("generatedLink").textContent = url;
+  document.getElementById("linkResult").classList.remove("hidden");
+}
+
+async function copyLink() {
+  const url = document.getElementById("generatedLink").textContent;
+  try {
+    await navigator.clipboard.writeText(url);
+    alert("Educational link copied!");
+  } catch(e) {
+    alert("Please select and copy the link manually.");
+  }
+}
+
+function answer(correct) {
+  document.getElementById("answerResult").innerHTML = correct
+    ? '<p style="color:#39f59b">Correct! Verify suspicious messages independently before taking action.</p>'
+    : '<p style="color:#ff7777">Not quite. Never rush to click suspicious links. Verify first.</p>';
+}
+
+if (!sessionStorage.getItem("linkshield_session")) {
+  let visits = Number(localStorage.getItem("linkshield_visits") || 0) + 1;
+  localStorage.setItem("linkshield_visits", visits);
+  sessionStorage.setItem("linkshield_session", "yes");
+}
+updateStats();
+</script>
+
+</body>
+</html>
